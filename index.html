@@ -1,0 +1,733 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Miss Sanober</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Monsieur+La+Doulaise&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream-light: #fdfbf7;
+            --cream-pale: #f5eefd;
+            --cream-blue: #e6f0fa;
+            --gold-primary: #aa7c11;
+            --gold-light: #b58a24;
+            --gold-dark: #785608;
+            --text-dark: #2b1b40;
+            --text-muted: #68567d;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-blur: 20px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(-45deg, var(--cream-light), var(--cream-pale), var(--cream-blue), var(--cream-light));
+            background-size: 400% 400%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #canvas-ambient {
+            z-index: 1;
+        }
+
+        #canvas-fireworks {
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 20;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 2px solid rgba(170, 124, 17, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .music-toggle:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px rgba(170, 124, 17, 0.2);
+            transform: scale(1.1);
+        }
+
+        .music-toggle svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold-primary);
+            fill: none;
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle.active svg {
+            fill: var(--gold-primary);
+        }
+
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid rgba(170, 124, 17, 0.2);
+            border-radius: 30px;
+            padding: 60px 50px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .signature-name {
+            font-family: 'Monsieur La Doulaise', cursive;
+            font-size: 52px;
+            color: var(--gold-primary);
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-container:hover {
+            transform: scale(1.05);
+        }
+
+        .cake-svg {
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+        }
+
+        .candle-flame {
+            animation: flicker 0.6s ease-in-out infinite;
+            transform-origin: 200px 80px;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+            25% {
+                opacity: 0.8;
+                transform: scaleY(0.95);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleY(1.05);
+            }
+            75% {
+                opacity: 0.9;
+                transform: scaleY(0.98);
+            }
+        }
+
+        .narrative {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: center;
+            margin: 40px 0;
+            font-weight: 400;
+        }
+
+        .action-button {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(170, 124, 17, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .action-button:hover::before {
+            left: 100%;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(170, 124, 17, 0.4);
+        }
+
+        .letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .letter-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-wrapper {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid rgba(170, 124, 17, 0.2);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+
+        .letter-overlay.active .letter-wrapper {
+            transform: scale(1);
+        }
+
+        .letter-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(170, 124, 17, 0.1);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gold-primary);
+            transition: all 0.3s ease;
+        }
+
+        .letter-close:hover {
+            background: rgba(170, 124, 17, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .letter-content {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .letter-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .letter-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Custom Scrollbar */
+        .letter-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-wrapper::-webkit-scrollbar-track {
+            background: rgba(170, 124, 17, 0.1);
+            border-radius: 10px;
+        }
+
+        .letter-wrapper::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 10px;
+        }
+
+        .letter-wrapper::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 40px 30px;
+            }
+
+            .main-title {
+                font-size: 36px;
+            }
+
+            .signature-name {
+                font-size: 40px;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                top: 20px;
+                right: 20px;
+            }
+
+            .music-toggle svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .letter-wrapper {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas-ambient"></canvas>
+    <canvas id="canvas-fireworks"></canvas>
+
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle Music">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3v9.28c-.47-.46-1.12-.75-1.84-.75-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V7h4V3h-5z"/>
+        </svg>
+    </button>
+
+    <div class="content-wrapper">
+        <div class="main-card">
+            <div class="card-header">
+                <div class="subtitle">A Special Celebration</div>
+                <h1 class="main-title">Happy Birthday</h1>
+                <div class="signature-name">Miss Sanober</div>
+            </div>
+
+            <div class="cake-container" id="cakeClick">
+                <svg class="cake-svg" viewBox="0 0 400 400" width="300" height="300">
+                    <!-- Cake Tier 1 (Bottom) -->
+                    <ellipse cx="200" cy="320" rx="120" ry="30" fill="#f5e6d3" stroke="var(--gold-primary)" stroke-width="2"/>
+                    <path d="M 80 320 Q 80 280 200 270 Q 320 280 320 320" fill="#faf0e6" stroke="var(--gold-primary)" stroke-width="2"/>
+                    
+                    <!-- Cake Tier 2 (Middle) -->
+                    <ellipse cx="200" cy="220" rx="90" ry="25" fill="#f5e6d3" stroke="var(--gold-primary)" stroke-width="2"/>
+                    <path d="M 110 220 Q 110 185 200 175 Q 290 185 290 220" fill="#faf0e6" stroke="var(--gold-primary)" stroke-width="2"/>
+                    
+                    <!-- Cake Tier 3 (Top) -->
+                    <ellipse cx="200" cy="120" rx="60" ry="20" fill="#f5e6d3" stroke="var(--gold-primary)" stroke-width="2"/>
+                    <path d="M 140 120 Q 140 90 200 80 Q 260 90 260 120" fill="#faf0e6" stroke="var(--gold-primary)" stroke-width="2"/>
+                    
+                    <!-- Frosting Swirls -->
+                    <path d="M 95 310 Q 100 295 110 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 130 310 Q 135 295 145 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 165 310 Q 170 295 180 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 220 310 Q 225 295 235 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 255 310 Q 260 295 270 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 290 310 Q 295 295 305 305" fill="none" stroke="var(--gold-light)" stroke-width="3" stroke-linecap="round"/>
+                    
+                    <!-- Candle -->
+                    <rect x="190" y="50" width="20" height="50" fill="#fff8dc" stroke="var(--gold-primary)" stroke-width="1.5"/>
+                    <circle cx="200" cy="48" r="4" fill="var(--gold-primary)"/>
+                    
+                    <!-- Candle Flame -->
+                    <path class="candle-flame" d="M 200 40 Q 195 20 200 10 Q 205 20 200 40" fill="#ff6b6b" opacity="0.8"/>
+                    <path class="candle-flame" d="M 200 35 Q 197 25 200 15 Q 203 25 200 35" fill="#ffd700" opacity="0.6"/>
+                </svg>
+            </div>
+
+            <p class="narrative">
+                On this special day, we celebrate you and all the wonderful memories you've created as an extraordinary educator. Your dedication, warmth, and passion have touched countless hearts. Happy Birthday to someone truly remarkable!
+            </p>
+
+            <div style="text-align: center;">
+                <button class="action-button" id="readLetterBtn">📖 Read a Special Letter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter-wrapper">
+            <button class="letter-close" id="closeLetterBtn">✕</button>
+            <div class="letter-content">
+                <h2>A Special Message</h2>
+                <p>Dear Miss Sanober,</p>
+                <p>On your special day, we want to express our deepest gratitude for everything you've done. As an educator, you've gone far beyond the textbooks and lessons. You've inspired us to dream bigger, work harder, and believe in ourselves.</p>
+                <p>Your classroom was never just about teaching facts and figures. It was a sanctuary of learning where every student felt valued and encouraged. You took time to understand each of us, our strengths and our struggles, and you guided us with patience and wisdom.</p>
+                <p>The impact you've had on our lives extends far beyond the school walls. The confidence you instilled in us, the critical thinking you taught us, and the kindness you demonstrated—these are gifts that will stay with us forever.</p>
+                <p>Today, as we celebrate your birthday, we celebrate the incredible person you are. Your enthusiasm for teaching, your infectious joy, and your unwavering commitment to your students have made you someone truly special.</p>
+                <p>Thank you for being more than just a teacher. Thank you for being a mentor, a guide, and an inspiration. Thank you for believing in us when we didn't believe in ourselves.</p>
+                <p>We wish you a birthday filled with as much joy, laughter, and happiness as you've brought into our lives. May this year bring you wonderful experiences, good health, and all the wonderful things you deserve.</p>
+                <p>With heartfelt appreciation and warm wishes,</p>
+                <p><strong>Your Students & Well-wishers</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== AUDIO ENGINE ====================
+        class AmbientAudioEngine {
+            constructor() {
+                this.audioContext = null;
+                this.oscillators = [];
+                this.gainNodes = [];
+                this.isPlaying = false;
+                this.masterGain = null;
+                this.chords = [
+                    [130.81, 164.81, 196.00], // C3, E3, G3
+                    [146.83, 184.00, 220.00], // D3, F#3, A3
+                    [164.81, 196.00, 246.94], // E3, G3, B3
+                    [130.81, 155.56, 196.00]  // C3, D#3, G3
+                ];
+                this.currentChordIndex = 0;
+            }
+
+            init() {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    this.masterGain = this.audioContext.createGain();
+                    this.masterGain.connect(this.audioContext.destination);
+                    this.masterGain.gain.value = 0.1;
+                }
+            }
+
+            play() {
+                this.init();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+                this.masterGain.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+                this.playChord();
+            }
+
+            stop() {
+                if (!this.isPlaying) return;
+                this.isPlaying = false;
+                this.masterGain.gain.setTargetAtTime(0, this.audioContext.currentTime, 0.1);
+                setTimeout(() => this.stopAllOscillators(), 300);
+            }
+
+            playChord() {
+                if (!this.isPlaying) return;
+
+                this.stopAllOscillators();
+
+                const chord = this.chords[this.currentChordIndex];
+                this.currentChordIndex = (this.currentChordIndex + 1) % this.chords.length;
+
+                chord.forEach((frequency, index) => {
+                    const osc = this.audioContext.createOscillator();
+                    const gain = this.audioContext.createGain();
+                    
+                    osc.type = index % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.value = frequency;
+                    gain.gain.setValueAtTime(0, this.audioContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.08, this.audioContext.currentTime + 0.5);
+                    gain.gain.linearRampToValueAtTime(0, this.audioContext.currentTime + 2.5);
+
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start();
+                    osc.stop(this.audioContext.currentTime + 2.5);
+
+                    this.oscillators.push(osc);
+                    this.gainNodes.push(gain);
+                });
+
+                setTimeout(() => this.playChord(), 2500);
+            }
+
+            stopAllOscillators() {
+                this.oscillators.forEach(osc => {
+                    try { osc.stop(); } catch (e) {}
+                });
+                this.oscillators = [];
+                this.gainNodes = [];
+            }
+        }
+
+        // ==================== CANVAS ENGINES ====================
+        class AmbientCanvasEngine {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.particles = [];
+                this.particleCount = 60;
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            createParticle() {
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: this.canvas.height + 20,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: Math.random() * 1 + 0.5,
+                    life: Math.random() * 0.5 + 0.5,
+                    maxLife: Math.random() * 0.5 + 0.5,
+                    size: Math.random() * 2 + 1
+                };
+            }
+
+            update() {
+                // Maintain particle count
+                while (this.particles.length < this.particleCount) {
+                    this.particles.push(this.createParticle());
+                }
+
+                this.particles = this.particles.filter(p => p.life > 0);
+
+                this.particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y -= p.vy;
+                    p.life -= 0.01;
+                });
+            }
+
+            draw() {
+                this.particles.forEach(p => {
+                    const opacity = (p.life / p.maxLife) * 0.6;
+                    const gradient = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+                    gradient.addColorStop(0, `rgba(170, 124, 17, ${opacity})`);
+                    gradient.addColorStop(1, `rgba(170, 124, 17, 0)`);
+                    
+                    this.ctx.fillStyle = gradient;
+                    this.ctx.fillRect(p.x - p.size, p.y - p.size, p.size * 2, p.size * 2);
+                });
+            }
+
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.update();
+                this.draw();
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        class FireworksCanvasEngine {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.sparks = [];
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            createExplosion(x, y) {
+                const sparkCount = Math.random() * 20 + 40;
+                for (let i = 0; i < sparkCount; i++) {
+                    const angle = (i / sparkCount) * Math.PI * 2;
+                    const velocity = Math.random() * 4 + 2;
+                    this.sparks.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * velocity,
+                        vy: Math.sin(angle) * velocity,
+                        life: 1,
+                        decay: Math.random() * 0.01 + 0.015,
+                        size: Math.random() * 2 + 1,
+                        hue: Math.random() * 60 + 30 // Gold range
+                    });
+                }
+            }
+
+            update() {
+                this.sparks = this.sparks.filter(s => s.life > 0);
+                this.sparks.forEach(s => {
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.1; // gravity
+                    s.life -= s.decay;
+                });
+            }
+
+            draw() {
+                this.sparks.forEach(s => {
+                    this.ctx.fillStyle = `hsla(${s.hue}, 100%, 50%, ${s.life * 0.8})`;
+                    this.ctx.beginPath();
+                    this.ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                });
+            }
+
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.update();
+                this.draw();
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        const audioEngine = new AmbientAudioEngine();
+        const ambientCanvas = new AmbientCanvasEngine(document.getElementById('canvas-ambient'));
+        const fireworksCanvas = new FireworksCanvasEngine(document.getElementById('canvas-fireworks'));
+
+        ambientCanvas.animate();
+        fireworksCanvas.animate();
+
+        // Staggered startup bursts
+        setTimeout(() => fireworksCanvas.createExplosion(window.innerWidth / 2, window.innerHeight / 3), 500);
+        setTimeout(() => fireworksCanvas.createExplosion(window.innerWidth / 3, window.innerHeight / 2), 1000);
+        setTimeout(() => fireworksCanvas.createExplosion(window.innerWidth * 2 / 3, window.innerHeight / 2.5), 1500);
+
+        // ==================== UI INTERACTIONS ====================
+        const musicToggle = document.getElementById('musicToggle');
+        const cakeClick = document.getElementById('cakeClick');
+        const readLetterBtn = document.getElementById('readLetterBtn');
+        const letterOverlay = document.getElementById('letterOverlay');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+        musicToggle.addEventListener('click', () => {
+            musicToggle.classList.toggle('active');
+            if (musicToggle.classList.contains('active')) {
+                audioEngine.play();
+            } else {
+                audioEngine.stop();
+            }
+        });
+
+        cakeClick.addEventListener('click', (e) => {
+            const rect = cakeClick.getBoundingClientRect();
+            const x = e.clientX;
+            const y = e.clientY;
+            fireworksCanvas.createExplosion(x, y);
+        });
+
+        readLetterBtn.addEventListener('click', () => {
+            letterOverlay.classList.add('active');
+        });
+
+        closeLetterBtn.addEventListener('click', () => {
+            letterOverlay.classList.remove('active');
+        });
+
+        letterOverlay.addEventListener('click', (e) => {
+            if (e.target === letterOverlay) {
+                letterOverlay.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
+Allow
+Skip
+birthiday.html
+
+ 
+ 
+ 
